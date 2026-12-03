@@ -1,0 +1,6 @@
+{
+  "name": "PixelDebris",
+  "description": "Cleaner Communities. Smarter Waste Management. AI-powered smart waste reporting, GIS mapping, and route optimisation platform for Zimbabwe.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

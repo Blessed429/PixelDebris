@@ -1,0 +1,128 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #f5f2ec; /* Soft Sand */
+    color: #2c3531;
+  }
+
+  .dark body {
+    background-color: #171d1a;
+    color: #f4f1ea;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono,
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Skeuomorphic Design System Utilities with Mocha Green, Soft Sand & Flamingo Pink */
+@layer utilities {
+  .skeuo-card {
+    background: linear-gradient(to bottom, #ffffff 0%, #ede7dc 100%);
+    border: 1px solid #d4cbb8;
+    border-top: 1px solid #ffffff;
+    box-shadow: 0 10px 25px -5px rgba(74, 107, 91, 0.12), 0 8px 10px -6px rgba(74, 107, 91, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  }
+
+  .dark .skeuo-card {
+    background: linear-gradient(to bottom, #232d29 0%, #171d1a 100%);
+    border: 1px solid #35453f;
+    border-top: 1px solid #4a5e55;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6), 0 8px 10px -6px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  /* Mocha Green Primary Tactile Button */
+  .skeuo-button {
+    background: linear-gradient(to bottom, #4a6b5b 0%, #324b3e 100%);
+    border: 1px solid #23352c;
+    border-top: 1px solid #628876;
+    color: #ffffff;
+    box-shadow: 0 4px 6px -1px rgba(50, 75, 62, 0.25), 0 2px 4px -2px rgba(50, 75, 62, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -2px 0 rgba(0, 0, 0, 0.25);
+    transition: all 0.1s ease;
+  }
+  .skeuo-button:hover {
+    background: linear-gradient(to bottom, #577d6b 0%, #3a5748 100%);
+  }
+  .skeuo-button:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), inset 0 2px 4px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Flamingo Pink Accent Tactile Button / Highlight */
+  .skeuo-accent-button {
+    background: linear-gradient(to bottom, #e07a82 0%, #c75c65 100%);
+    border: 1px solid #a8464f;
+    border-top: 1px solid #eba2a8;
+    color: #ffffff;
+    box-shadow: 0 4px 6px -1px rgba(224, 122, 130, 0.3), 0 2px 4px -2px rgba(224, 122, 130, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+    transition: all 0.1s ease;
+  }
+  .skeuo-accent-button:hover {
+    background: linear-gradient(to bottom, #e88d94 0%, #d46871 100%);
+  }
+  .skeuo-accent-button:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), inset 0 2px 4px rgba(0, 0, 0, 0.35);
+  }
+
+  .skeuo-button-secondary {
+    background: linear-gradient(to bottom, #ffffff 0%, #e6dfd1 100%);
+    border: 1px solid #c8beab;
+    border-top: 1px solid #ffffff;
+    color: #2c3531;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -2px 0 rgba(0, 0, 0, 0.06);
+  }
+  .dark .skeuo-button-secondary {
+    background: linear-gradient(to bottom, #2e3a35 0%, #1f2824 100%);
+    border: 1px solid #42524a;
+    border-top: 1px solid #556960;
+    color: #f4f1ea;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -2px 0 rgba(0, 0, 0, 0.4);
+  }
+  .skeuo-button-secondary:active {
+    transform: translateY(2px);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  .skeuo-inset {
+    background: #eae3d2;
+    border: 1px solid #c8beab;
+    box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.08), 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+  .dark .skeuo-inset {
+    background: #0f1412;
+    border: 1px solid #232d29;
+    box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+}
+
+.leaflet-container {
+  font-family: var(--font-sans);
+  z-index: 1;
+}
+
+.leaflet-pane,
+.leaflet-top,
+.leaflet-bottom {
+  z-index: 10;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 10px;
+  border: 1px solid #d4cbb8;
+  box-shadow: 0 4px 12px rgba(74, 107, 91, 0.15);
+}
